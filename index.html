@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختباراتي حسب المادة</title>
+<meta name="claude:search" content="Weekly revision quizzes for the first term of the Tunisian 7th year of basic education, in maths, life and earth sciences, Arabic, French and English. The pupil picks a subject and a week, answers multiple-choice questions with a rule as help and explanations, then takes a term test marked out of 20. Correct answers earn points; each month has four medal levels with rewards a parent sets. Blue header with a points track. Also: quiz app, révision, 7ème de base.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1530);--ink:light-dark(#14204a,#eef2ff);--soft:light-dark(#51597a,#b4bfe6);--blue:light-dark(#1f4fd8,#2348b4);--line:light-dark(#c9d5fa,#33437e);--card:light-dark(#eef3ff,#172350);--hot:light-dark(#d23c1e,#ff8a6b);--ok:light-dark(#11704a,#6fdcab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.25;margin:0}
+p{margin:0}bdi{unicode-bidi:isolate;direction:ltr;display:inline-block}
+button{font:inherit;color:inherit;min-height:48px;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.wrap{max-width:1000px;margin:auto;padding:0 max(5vw,16px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hero{background:var(--blue);color:#fff}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:28px}
+#hero h1{font-size:clamp(32px,6vw,50px)}#hero p{margin-top:8px;max-width:34ch}
+#pts{background:#fff;color:#14204a;border-radius:16px;padding:18px 20px}#now{display:flex;align-items:baseline;gap:10px}#pnum{font:700 54px/1 "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#c23314}
+.track{position:relative;height:12px;border-radius:9px;background:#d5dffb;margin:26px 14px 34px}#pbar{display:block;height:100%;width:0;border-radius:9px;background:#1f4fd8}
+#pmed svg{position:absolute;top:-12px;width:28px;height:36px;margin-inline-start:-14px}.off{opacity:.4;filter:grayscale(1)}
+#hero #pnext{margin:0 0 12px}#rew{width:100%;background:#1f4fd8;border-color:#1f4fd8;color:#fff;font-weight:600}
+@media(max-width:600px){#hero .wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:20px}}
+</style>
+<header id="hero"><div class="wrap"><div><h1>اختباراتي</h1><p>السنة السابعة أساسي، الثلاثي الأول. اختبار لكل أسبوع، ثم اختبار الثلاثي على 20.</p></div>
+<div id="pts"><div id="now"><b id="pnum">0</b><span>نقطة في <span id="pmon"></span></span></div><div class="track"><i id="pbar"></i><div id="pmed"></div></div><p id="pnext"></p><button id="rew">الجوائز والنقاط</button></div></div></header>
+<style>
+main{padding-block:24px 56px!important}
+#subs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+#subs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.list button{text-align:start;background:var(--card);border-color:transparent;padding:18px;display:grid;gap:4px;align-content:start}
+.list button:hover{border-color:var(--blue)}
+.list h3{font-size:22px}.list span{color:var(--soft);font-size:15px}.list b{color:var(--hot);font-size:15px}
+#box h3.g{font-size:22px;margin-top:30px}#box .tip{color:var(--soft);font-size:15px;margin-top:6px}
+#term{width:100%;margin-top:14px;padding:18px 20px;text-align:start;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}#term strong{font:700 24px/1.3 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+#top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{height:8px;background:var(--card);border-radius:9px;margin:16px 0 22px}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+#quiz h2{font-size:clamp(22px,4.5vw,28px);outline:0}
+#opts{display:grid;gap:10px;margin:20px 0}
+#opts button{text-align:start;padding:12px 16px}#opts button:disabled{cursor:default;opacity:1;color:var(--ink)}
+#opts .ok{border-color:var(--ok);background:var(--card);font-weight:600}#opts .no{border-color:var(--hot)}
+#opts em{font-style:normal;font-size:14px;font-weight:600;margin-inline-start:10px}.ok em{color:var(--ok)}.no em{color:var(--hot)}
+.note{background:var(--card);border-radius:12px;padding:16px;margin-bottom:16px}
+.note svg{display:block;width:100%;max-width:330px;height:auto;margin:12px auto 0;direction:ltr}
+.score{font:700 72px/1.1 "Baloo Bhaijaan 2",Tahoma,sans-serif;color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+#quiz ul{padding:0;list-style:none;display:grid;gap:12px}#quiz li{background:var(--card);border-radius:12px;padding:16px}
+</style>
+<main class="wrap"><section id="home"><nav id="subs" aria-label="المواد"></nav><h2 id="sname"></h2><div id="box"></div></section><section id="quiz" hidden></section>
+<style>
+#prize h2{font-size:28px;margin-top:18px}#prize h3{font-size:22px;margin:30px 0 8px}#mnav{display:flex;align-items:center;gap:10px;margin-top:14px}#mnav button:disabled{opacity:.4}#mnav b{flex:1;text-align:center;font-size:18px}
+#tiers{list-style:none;padding:0;display:grid;gap:10px}#tiers li{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}#tiers svg{width:34px;height:44px;flex:none}#tiers div{flex:1 1 150px}#tiers strong,#tiers span{display:block}#tiers span{color:var(--soft);font-size:15px}
+#earn{display:grid;gap:6px;padding-inline-start:20px;margin:0}
+#set{display:grid;gap:12px;margin-top:10px}#set fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:4px 10px}#set legend{font-weight:600;padding:0;margin-bottom:4px}
+#set label{font-size:14px;color:var(--soft)}#set input{width:100%;min-height:46px;font-family:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:6px 10px}
+.gain{font-size:20px;font-weight:600;color:var(--ok);margin-top:8px}.up{background:var(--blue);color:#fff;border-radius:12px;padding:14px 16px;margin-top:12px;font-weight:600}
+</style>
+<section id="prize" hidden><button id="pback">رجوع</button><h2>الجوائز والنقاط</h2>
+<div id="mnav"><button id="mprev">السابق</button><b id="mname"></b><button id="mnext">التالي</button></div>
+<ul id="tiers"></ul><p class="tip" id="save"></p>
+<h3>كيف أربح النقاط؟</h3><ul id="earn"><li>إجابة صحيحة: 10 نقاط.</li><li>إجابة صحيحة بعد استعمال المساعدة: 5 نقاط.</li><li>تصحيح خطأ عند إعادة الأسئلة الخاطئة: 5 نقاط.</li><li>اختبار كامل نصف إجاباته صحيحة على الأقل: 20 نقطة إضافية، مرة واحدة في اليوم.</li><li>إعادة نفس الاختبار في نفس الشهر: نحسب أفضل محاولة فقط.</li><li>يبدأ العدّ من الصفر مع بداية كل شهر، وتبقى الأشهر السابقة محفوظة.</li></ul>
+<h3>إعدادات الوليّ</h3><p class="tip">غيّر الجوائز وعدد النقاط المطلوب لكل مستوى.</p><form id="set"></form></section></main>
+<script>window.W={}</script><script src="data/maths.js"></script><script src="data/sciences.js"></script><script src="data/arabic.js"></script><script src="data/french.js"></script><script src="data/english.js"></script>
+<script>
+{
+const trap=`<svg viewBox="0 0 300 160" role="img" aria-label="شبه منحرف وفيه AM عمودي على DC"><path d="M90 35H210L285 125H15Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M90 35V125M90 113H102V125" fill="none" stroke="var(--hot)" stroke-width="2.5"/><g fill="currentColor" font-family="Arial" font-size="15" text-anchor="middle"><text x="84" y="25">A</text><text x="216" y="25">B</text><text x="290" y="146">C</text><text x="10" y="146">D</text><text x="90" y="146">M</text></g></svg>`;
+const circ=(d,p,l)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${l}"><circle cx="150" cy="75" r="60" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M40 ${75+d}H260" stroke="var(--blue)" stroke-width="3"/><path d="M150 75V${75+d}M150 ${65+d}H160V${75+d}" fill="none" stroke="var(--hot)" stroke-width="2.5"/><g fill="currentColor" font-family="Arial" font-size="15"><text x="156" y="70">C</text><text x="${p?144:270}" y="${p?155:80+d}">${p?'M':'Δ'}</text>${p?'<text x="30" y="155">A</text>':''}</g></svg>`;
+// Each question: [text, [options, the first is correct], hint, explanation, figure]. Backticks mark maths, shown left to right.
+const X=[
+{id:'m1',t:'التعامد والمماس',d:'المسقط العمودي، الدائرة والمستقيم',q:[
+["النقطة H هي المسقط العمودي للنقطة A على المستقيم `(DC)`. أين توجد H؟",["على المستقيم `(DC)` حيث `(AH) ⊥ (DC)`","على المستقيم `(AD)` حيث `(AH) ⊥ (AD)`","في منتصف القطعة `[DC]` مهما كانت النقطة A"],"على أي مستقيم نُسقط النقطة A؟","المسقط العمودي لـ A على `(DC)` هو نقطة من `(DC)` نفسه. نرسم من A العمودي على `(DC)`، ونقطة التقاطع هي المسقط. في هذا الرسم اسمه M.",trap],
+["إذا كان `(AB) // (DC)` و `(AM) ⊥ (DC)`، ماذا نستنتج؟",["`(AM) ⊥ (AB)`","`(AM) // (AB)`","`(AM)` منطبق على `(AB)`"],"ارسم مستقيمين متوازيين ثم مستقيمًا عموديًا على أحدهما.","إذا كان مستقيمان متوازيين، فكل مستقيم عمودي على أحدهما يكون عموديًا على الآخر.",trap],
+["دائرة شعاعها `3 cm`، وبعد مركزها عن المستقيم Δ يساوي `3 cm`. ما هي وضعيتهما النسبية؟",["متماسّان","منفصلان","متقاطعان في نقطتين"],"قارن البعد بالشعاع.","البعد يساوي الشعاع، إذن Δ مماسّ للدائرة ولهما نقطة مشتركة واحدة.",circ(60,0,'مستقيم مماس لدائرة')],
+["دائرة مركزها C وتمرّ من M، والمستقيم `(AM)` عمودي على `(CM)` في M. ماذا يمثّل `(AM)` بالنسبة إلى الدائرة؟",["مماسّ لها في M","قاطع لها في نقطتين","منفصل عنها تمامًا"],"ما هو دور `[CM]` في الدائرة؟","`[CM]` شعاع، و`(AM)` عمودي عليه في M. العمودي على الشعاع في نقطة من الدائرة هو المماسّ في تلك النقطة.",circ(60,1,'المستقيم AM مماس للدائرة في M')],
+["دائرة شعاعها `4 cm`، وبعد مركزها عن المستقيم Δ يساوي `2,5 cm`. كم عدد النقاط المشتركة بينهما؟",["نقطتان","نقطة واحدة","لا توجد أي نقطة"],"هل البعد أصغر من الشعاع أم أكبر منه؟","البعد أصغر من الشعاع، `2,5 < 4`، إذن هما متقاطعان في نقطتين.",circ(37.5,0,'مستقيم يقطع دائرة في نقطتين')]]},
+{id:'m2',t:'الزوايا',d:'المثلث والرباعي وشبه المنحرف',q:[
+["المثلث ADM قائم الزاوية في M، وقيس الزاوية D يساوي `35°`. ما هو قيس الزاوية DAM؟",["`55°`","`45°`","`145°`"],"مجموع زوايا المثلث يساوي `180°`.","`DAM = 180 − 90 − 35 = 55°`"],
+["زاويتان متكاملتان، قيس إحداهما `70°`. ما هو قيس الأخرى؟",["`110°`","`20°`","`290°`"],"لا تخلط بين المتكاملتين والمتتامّتين.","مجموع قيسي زاويتين متكاملتين `180°`، إذن `180 − 70 = 110°`. أما المتتامّتان فمجموعهما `90°`."],
+["زاويتان متقابلتان بالرأس ومتكاملتان. ما هو قيس كل واحدة منهما؟",["`90°`","`45°`","`180°`"],"الزاويتان متساويتان في القيس.","المتقابلتان بالرأس متقايستان، ومجموعهما هنا `180°`، إذن `180 ÷ 2 = 90°`."],
+["ثلاث زوايا من رباعي أضلاع أقيستها `50°` و `50°` و `130°`. ما هو قيس الزاوية الرابعة؟",["`130°`","`50°`","`230°`"],"مجموع زوايا الرباعي يساوي `360°`.","`360 − (50 + 50 + 130) = 130°`"],
+["ABCD شبه منحرف حيث `(AB) // (DC)` والزاوية `ADC = 50°`. النقطة M من `[DC]` هي المسقط العمودي لـ A على `(DC)`. ما هو قيس الزاوية DAB؟",["`130°`","`40°`","`140°`"],"احسب DAM أولًا، ثم أضف الزاوية القائمة MAB.","في المثلث ADM القائم في M: `DAM = 180 − 90 − 50 = 40°`. وبما أن `(AM) ⊥ (AB)` فإن `MAB = 90°`. إذن `DAB = 40 + 90 = 130°`.",trap]]},
+{id:'m3',t:'قابلية القسمة',d:'القسمة على 3 و4، والقسمة الإقليدية',q:[
+["العدد `582a` (حيث a رقم آحاده) يقبل القسمة على 3 إذا كان a يساوي:",["`3`","`1`","`5`"],"اجمع أرقام العدد.","`5 + 8 + 2 + 3 = 18` وهو مضاعف لـ 3."],
+["أيّ عدد يقبل القسمة على 4؟",["`7316`","`7314`","`7322`"],"انظر إلى آخر رقمين فقط.","16 يقبل القسمة على 4، أما 14 و22 فلا."],
+["الكتابة `163 = 15 × 10 + 13` تمثّل القسمة الإقليدية للعدد 163 على:",["`15`","`10`","`13`"],"قارن الباقي 13 بكل من 15 و10.","الباقي يجب أن يكون أصغر من القاسم. الباقي 13 أصغر من 15 لكنه أكبر من 10، إذن القاسم هو 15."],
+["أيّ عدد يقبل القسمة على 3 و4 معًا؟",["`432`","`436`","`435`"],"تحقّق من الشرطين، لا من شرط واحد.","32 يقبل القسمة على 4، و `4 + 3 + 2 = 9` مضاعف لـ 3. العدد 436 يقبل القسمة على 4 فقط، و435 على 3 فقط."],
+["العدد `5136a` (حيث a رقم آحاده) يقبل القسمة على 4. ما هي كل القيم الممكنة لـ a؟",["0 أو 4 أو 8","0 فقط لا غير","0 أو 2 أو 4 أو 6 أو 8"],"جرّب 60 و62 و64 و66 و68.","60 و64 و68 تقبل القسمة على 4، أما 62 و66 فلا. في شجرة الاختيار نبدأ بهذه القيم الثلاث كلها."]]},
+{id:'m4',t:'العوامل الأولية و ق م أ',d:'التفكيك والقواسم المشتركة',q:[
+["ما هو ناتج `675 ÷ 5`؟",["`135`","`147`","`127`"],"تحقّق من كل ناتج بضربه في 5.","`135 × 5 = 675`. تحقّق دائمًا بالضرب بعد كل قسمة."],
+["ما هو تفكيك 540 إلى جذاء عوامل أولية؟",["`2² × 3³ × 5`","`2² × 3² × 15`","`2 × 3³ × 10`"],"يجب أن تكون كل العوامل أولية.","`4 × 27 × 5 = 540` والأعداد 2 و3 و5 أولية. أما 15 و10 فليسا أوليين."],
+["ما هي مجموعة قواسم العدد `5³`؟",["`{1 ; 5 ; 25 ; 125}`","`{5 ; 25 ; 125}`","`{1 ; 5 ; 15 ; 25 ; 125}`"],"ابدأ دائمًا بالعدد 1.","القواسم هي 1 و `5` و `5²` و `5³`، أي 4 قواسم."],
+["لدينا `108 = 2² × 3³` و `90 = 2 × 3² × 5`. ما هو القاسم المشترك الأكبر للعددين 108 و90؟",["`18`","`6`","`540`"],"العوامل المشتركة، وبأصغر أس.","العوامل المشتركة بأصغر أس: `2 × 3² = 18`."],
+["ما هو تفكيك `45 × 15²` إلى جذاء عوامل أولية؟",["`3⁴ × 5³`","`3² × 5²`","`3³ × 5⁴`"],"فكّك 45 ثم `15²`، وبعدها اجمع الأسس.","`45 = 3² × 5` و `15² = 3² × 5²`. نجمع الأسس فنجد `3⁴ × 5³`."]]},
+{id:'m5',t:'التناظر المحوري',d:'الدرس الموالي في الكتاب، ص 155',q:[
+["M' مناظرة M بالنسبة إلى Δ. ماذا يمثّل Δ بالنسبة إلى القطعة `[MM']`؟",["موسّطها العمودي","مستقيمًا موازيًا لها","مستقيمًا يحتويها كلها"],"ارسم نقطة ومناظرتها ولاحظ المستقيم.","Δ عمودي على `[MM']` ويمرّ من منتصفها."],
+["N نقطة من Δ. ما هي مناظرتها بالنسبة إلى Δ؟",["N نفسها","لا توجد لها مناظرة","نقطة خارج المستقيم Δ"],"اطوِ الورقة على Δ: أين تذهب N؟","كل نقطة من محور التناظر مناظرة لنفسها."],
+["A' و B' مناظرتا A و B بالنسبة إلى Δ، و `AB = 5 cm`. كم يساوي `A'B'`؟",["`5 cm`","`10 cm`","`2,5 cm`"],"هل يتغيّر البعد بالتناظر؟","التناظر المحوري يحافظ على البعد."],
+["J منتصف `[IK]` و `IK = 2,8 cm`. النقطتان J' و K' مناظرتا J و K. كم يساوي `J'K'`؟",["`1,4 cm`","`2,8 cm`","`5,6 cm`"],"احسب JK أولًا.","`JK = 2,8 ÷ 2 = 1,4` والتناظر يحافظ على البعد."],
+["مناظرة زاوية قيسها `65°` هي زاوية قيسها:",["`65°`","`115°`","`25°`"],"هل يتغيّر قيس الزاوية بالتناظر؟","التناظر المحوري يحافظ على أقيسة الزوايا."]]}];
+const D=['15 – 19 سبتمبر','21 – 26 سبتمبر','28 سبتمبر – 3 أكتوبر','5 – 10 أكتوبر','12 – 17 أكتوبر','19 – 24 أكتوبر','2 – 7 نوفمبر','9 – 14 نوفمبر','16 – 21 نوفمبر','23 – 28 نوفمبر','30 نوفمبر – 5 ديسمبر'];
+const S=[['ma','الرياضيات','rtl'],['sv','علوم الحياة والأرض','rtl'],['ar','العربية','rtl'],['fr','الفرنسية','ltr'],['en','الإنجليزية','auto']].map(([k,n,dir])=>({k,n,dir,x:k==='ma'?X:[],w:W[k].map(([t,r,q],i)=>({id:k+(i+1),t,d:`الأسبوع ${i+1}: ${D[i]}`,q:q.map(([a,o,e])=>[a,o,r,e])}))}));
+const $=i=>document.getElementById(i),m=s=>s.replace(/</g,'&lt;').replace(/`([^`]*)`/g,'<bdi>$1</bdi>');
+const KEY='quiz-best';let best={};try{best=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={s:0,run:null,v:'home',form:null};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MED=[['البرونزي','#b8692e'],['الفضي','#8792a6'],['الذهبي','#d99a00'],['الماسي','#1597b8']];
+const medal=(i,off,x='')=>`<svg viewBox="0 0 28 36" ${off?'class="off"':''} ${x} aria-hidden="true"><path d="M8 20L5 35L14 30L23 35L20 20Z" fill="#d23c1e"/><circle cx="14" cy="13" r="12" fill="${MED[i][1]}" stroke="#fff" stroke-width="2"/><path d="M14 6L16.1 10.6L21 11.1L17.3 14.4L18.4 19.3L14 16.8L9.6 19.3L10.7 14.4L7 11.1L11.9 10.6Z" fill="#fff"/></svg>`;
+// Points: one entry per quiz and month ("2026-12_ma1"), the best attempt only. Levels: {n: points needed, r: reward}.
+const PK='quiz-points',P={pts:{},lv:[{n:400,r:'اختيار فيلم السهرة'},{n:900,r:'أكلته المفضّلة'},{n:1500,r:'خرجة مع العائلة'},{n:2200,r:'هدية يختارها'}],claims:{},own:false};
+try{Object.assign(P,JSON.parse(localStorage.getItem(PK))||{})}catch{}
+const keep=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch{}};
+const two=n=>String(n).padStart(2,'0'),ym=(d=new Date())=>d.getFullYear()+'-'+two(d.getMonth()+1);
+const MN=['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],mname=k=>MN[k.slice(5)-1]+' '+k.slice(0,4);
+const total=k=>Object.entries(P.pts).reduce((a,[i,p])=>a+(i.startsWith(k+'_')?p:0),0),level=t=>P.lv.filter(l=>t>=l.n).length;
+let db=null,state='wait',ready=false,vm=ym();
+const NOTE={wait:'جارٍ الاتصال بالحفظ المشترك…',on:'النقاط محفوظة في الصفحة، وتجدها على كل جهاز تفتحها منه بنفس الحساب.',off:'النقاط محفوظة على هذا الجهاز فقط. لا تمسح بيانات المتصفح.'};
+const put=k=>db&&ready&&db.doc('points/'+k).set({m:k.slice(0,7),q:k.slice(8),p:P.pts[k]}).catch(()=>{state='off';if(!$('prize').hidden)$('save').textContent=NOTE.off});
+function earn(q,p){const k=ym()+'_'+q,g=p-(P.pts[k]||0);if(g<=0)return 0;P.pts[k]=p;keep();put(k);return g}
+function panel(){const k=ym(),t=total(k),top=P.lv[3].n,l=level(t);$('pnum').textContent=t;$('pmon').textContent=mname(k);$('pbar').style.width=Math.min(100,t/top*100)+'%';
+ $('pmed').innerHTML=P.lv.map((x,i)=>medal(i,t<x.n,`style="inset-inline-start:${x.n/top*100}%"`)).join('');
+ $('pnext').textContent=l<4?`بقيت ${P.lv[l].n-t} نقطة للمستوى ${MED[l][0]}: ${P.lv[l].r}`:`أحسنت! بلغت المستوى الماسي: ${P.lv[3].r}`}
+function tiers(){const t=total(vm);$('mname').textContent=`${mname(vm)}: ${t} نقطة`;$('mnext').disabled=vm>=ym();
+ $('tiers').innerHTML=P.lv.map((x,i)=>{const got=t>=x.n,c=P.claims[vm+'_'+i];return`<li>${medal(i,!got)}<div><strong>${esc(x.r)}</strong><span>المستوى ${MED[i][0]}، ${x.n} نقطة</span></div>${got?`<button id="c${i}" aria-pressed="${!!c}">${c?'سُلّمت الجائزة':'تسليم الجائزة'}</button>`:`<span>بقيت ${x.n-t} نقطة</span>`}</li>`}).join('');
+ $('save').textContent=NOTE[state];
+ P.lv.forEach((x,i)=>{const b=$('c'+i);if(b)b.onclick=async()=>{const k=vm+'_'+i,on=!P.claims[k];b.disabled=true;
+  try{if(db)await(on?db.doc('claims/'+k).set({m:vm,r:x.r}):db.doc('claims/'+k).delete());if(on)P.claims[k]=1;else delete P.claims[k];keep();tiers()}catch{b.disabled=false;$('save').textContent='لم يُحفظ. هذا الزر للوليّ صاحب الصفحة.'}}})}
+function form(){const v=st.form||P.lv;$('set').innerHTML=P.lv.map((_,i)=>`<fieldset><legend>المستوى ${MED[i][0]}</legend><label for="fr${i}">الجائزة</label><label for="fn${i}">النقاط</label><input id="fr${i}" maxlength="60" required value="${esc(v[i].r)}"><input id="fn${i}" type="number" inputmode="numeric" min="1" max="99999" required value="${esc(v[i].n)}"></fieldset>`).join('')+'<button class="go" id="fs">حفظ الجوائز</button><p id="fm" role="status"></p>'}
+const read=()=>[0,1,2,3].map(i=>({n:$('fn'+i).value,r:$('fr'+i).value}));
+$('set').oninput=()=>{st.form=read();$('fm').textContent=''};
+$('set').onsubmit=async e=>{e.preventDefault();const v=read().map(x=>({n:Math.round(+x.n),r:x.r.trim()}));
+ if(v.some((x,i)=>!x.r||!(x.n>0)||i&&x.n<=v[i-1].n)){$('fm').textContent='اكتب كل الجوائز، واجعل نقاط كل مستوى أكبر من الذي قبله.';return}
+ if(state==='wait'){$('fm').textContent='انتظر لحظة حتى يكتمل الاتصال، ثم احفظ من جديد.';return}
+ $('fs').disabled=true;try{if(db)await db.doc('settings/rewards').set({lv:v});P.lv=v;st.form=null;keep();tiers();$('fm').textContent='حُفظت الجوائز.'}catch{$('fm').textContent='لم تُحفظ. تغيير الجوائز للوليّ صاحب الصفحة، أو تحقّق من الاتصال.'}$('fs').disabled=false};
+function prize(){st.v='prize';$('hero').hidden=$('home').hidden=$('quiz').hidden=true;$('prize').hidden=false;tiers();form()}
+$('rew').onclick=()=>{vm=ym();prize();scrollTo(0,0)};$('pback').onclick=()=>{home();scrollTo(0,0)};
+const shift=n=>{const[y,m]=vm.split('-');vm=ym(new Date(+y,m-1+n,1));tiers()};$('mprev').onclick=()=>shift(-1);$('mnext').onclick=()=>shift(1);
+const fresh=()=>{keep();if(!$('home').hidden)panel();if(!$('prize').hidden)tiers()};
+async function connect(){try{db=await window.claude?.use?.('db')||null}catch{db=null}
+ if(!db){state='off';fresh();return}
+ const dead=()=>{state='off';fresh()},slow=setTimeout(()=>{if(state==='wait')dead()},10000);
+ db.collection('points').onSnapshot(q=>{const rem={};q.docs.forEach(d=>{const p=d.data().p;if(/^\d{4}-\d\d_/.test(d.id)&&p>0&&p<1000){rem[d.id]=p;P.pts[d.id]=Math.max(P.pts[d.id]||0,p)}});
+  if(!q.metadata.fromCache){clearTimeout(slow);state='on';if(!ready){ready=true;Object.keys(P.pts).filter(k=>P.pts[k]>(rem[k]||0)).forEach(put)}}fresh()},dead);
+ db.doc('settings/rewards').onSnapshot(d=>{const v=d.exists&&d.data().lv;if(Array.isArray(v)&&v.length===4&&v.every(x=>x.n>0&&typeof x.r==='string')){P.lv=v.map(x=>({n:+x.n,r:x.r}));fresh();if(!$('prize').hidden&&!st.form)form()}},()=>{});
+ db.collection('claims').onSnapshot(q=>{if(q.metadata.fromCache)return;P.claims={};q.docs.forEach(d=>P.claims[d.id]=1);fresh()},()=>{})}
+const all=()=>[...S[st.s].w,...S[st.s].x],get=id=>all().find(x=>x.id===id),T=()=>'T1'+S[st.s].k,ask=([id,i])=>get(id).q[i];
+const mark=(id,n)=>id in best?`أفضل نتيجة: ${best[id]} من ${n}`:`${n} سؤالًا، لم يبدأ بعد`.replace(/^([45]) سؤالًا/,'$1 أسئلة');
+const cards=(a)=>`<div class="list">${a.map(q=>`<button id="${q.id}"><span>${q.d}</span><h3 dir="auto">${m(q.t).replace(/&(?!lt)/g,'&amp;')}</h3><b>${mark(q.id,q.q.length)}</b></button>`).join('')}</div>`;
+function home(){st.v='home';$('hero').hidden=$('home').hidden=false;$('quiz').hidden=$('prize').hidden=true;panel();
+ $('subs').innerHTML=S.map((s,i)=>`<button id="s${i}" aria-pressed="${i===st.s}">${s.n}</button>`).join('');
+ S.forEach((s,i)=>$('s'+i).onclick=()=>{st.s=i;home();$('s'+i).focus()});
+ const s=S[st.s];$('sname').textContent=s.n;
+ $('box').innerHTML=`<button id="term" class="go"><strong>اختبار الثلاثي الأول</strong><span>${mark(T(),20)}</span></button>${s.x.length?`<h3 class="g">مراجعة خاصة</h3>${cards(s.x)}`:''}<h3 class="g">حسب الأسبوع</h3><p class="tip">توزيع تقريبي: قد يختلف ترتيب الأستاذ قليلًا.</p>${cards(s.w)}`;
+ $('term').onclick=term;all().forEach(q=>$(q.id).onclick=()=>start(q.id))}
+function term(){const w=S[st.s].w.map(q=>mix(q.q.map((_,i)=>[q.id,i])));
+ start(T(),mix([...w.map(a=>a[0]),...mix(w.flatMap(a=>a.slice(1))).slice(0,20-w.length)]),true)}
+function start(id,items,full,base=0){st.run={id,base,help:[],items:items||get(id).q.map((_,i)=>[id,i]),full:full||!items,i:0,ans:[],hint:false};st.run.ord=st.run.items.map(()=>mix([0,1,2]));draw(true)}
+function draw(move){const r=st.run,s=S[st.s],isT=r.id===T(),dir=s.dir;$('hero').hidden=$('home').hidden=$('prize').hidden=true;$('quiz').hidden=false;
+ const n=r.items.length;
+ if(r.i>=n){const bad=r.items.filter((_,k)=>r.ans[k]!==0),ok=n-bad.length;
+  if(r.full&&!(best[r.id]>=ok)){best[r.id]=ok;try{localStorage.setItem(KEY,JSON.stringify(best))}catch{}}
+  if(!r.paid){const l0=level(total(ym()));r.pts=r.items.reduce((a,_,k)=>a+(r.ans[k]!==0?0:r.full&&!r.help[k]?10:5),r.base);
+   r.gain=earn(r.id,r.pts);r.day=r.full&&ok*2>=n?earn('day-'+two(new Date().getDate()),20):0;const l=level(total(ym()));r.up=l>l0?l:0;r.paid=true}
+  const wk=[...new Set(bad.map(b=>b[0]))].sort((a,b)=>parseInt(a.slice(2))-parseInt(b.slice(2)));
+  $('quiz').innerHTML=`<h2 tabindex="-1" dir="auto">${isT?'اختبار الثلاثي الأول: '+s.n:m(get(r.id).t)}</h2><p class="score">${ok} من ${n}</p><p class="gain">${r.gain?`+${r.gain} نقطة`:'لا نقاط جديدة: محاولتك السابقة هذا الشهر أفضل أو مساوية'}${r.day?`، و +${r.day} مكافأة اليوم`:''}</p>${r.up?`<p class="up">بلغت المستوى ${MED[r.up-1][0]}! الجائزة: ${esc(P.lv[r.up-1].r)}</p>`:''}<p>${!bad.length?'ممتاز! كل الإجابات صحيحة.':ok/n>=.75?'أحسنت! راجع ما أخطأت فيه ثم واصل.':'راجع الدرس والشرح أسفله، ثم أعد الاختبار غدًا.'}</p><div class="row">${bad.length?'<button class="go" id="bad">أعد الأسئلة الخاطئة</button>':''}<button id="again">${isT?'اختبار جديد':'أعد الاختبار كاملًا'}</button><button id="back">كل الاختبارات</button></div>${isT&&wk.length?`<h3>أسابيع للمراجعة</h3><div class="row">${wk.map(k=>`<button id="r${k}" dir="auto">${m(get(k).t)}</button>`).join('')}</div>`:''}${bad.length?`<h3>الأخطاء</h3><ul>${bad.map(b=>{const q=ask(b);return`<li><div dir="${dir}"><strong>${m(q[0])}</strong></div><div dir="${dir}">${m(q[1][0])}</div><div dir="${dir}">${m(q[3])}</div></li>`}).join('')}</ul>`:''}`;
+  if(bad.length)$('bad').onclick=()=>start(r.id,bad,false,r.pts);$('again').onclick=()=>isT?term():start(r.id);
+  if(isT)wk.forEach(k=>$('r'+k).onclick=()=>start(k))}
+ else{const [t,o,h,e,f]=ask(r.items[r.i]),a=r.ans[r.i],done=a!=null;
+  $('quiz').innerHTML=`<div id="top"><button id="back">رجوع</button><span>السؤال ${r.i+1} من ${n}</span></div><div class="bar"><i style="width:${(r.i+done)/n*100}%"></i></div><h2 tabindex="-1" dir="${dir}">${m(t)}</h2><div id="opts">${r.ord[r.i].map(k=>`<button id="o${k}" dir="${dir==='auto'?'ltr':dir}" ${done?'disabled':''} class="${done?k===0?'ok':k===a?'no':'':''}">${m(o[k])}${done&&k===0?'<em>الإجابة الصحيحة</em>':done&&k===a?'<em>إجابتك</em>':''}</button>`).join('')}</div>
+  <div aria-live="polite">${done?`<div class="note"><strong>${a===0?'أحسنت!':'ليس تمامًا.'}</strong><div dir="${dir}">${m(e)}</div>${f||''}</div>`:r.hint?`<div class="note" dir="${dir}">${m(h)}</div>`:''}</div>${done?`<button class="go" id="next">${r.i+1<n?'السؤال التالي':'النتيجة'}</button>`:r.hint?'':'<button id="hint">مساعدة</button>'}`;
+  if(done)$('next').onclick=()=>{r.i++;r.hint=false;draw(true)};
+  else{r.ord[r.i].forEach(k=>$('o'+k).onclick=()=>{r.ans[r.i]=k;r.help[r.i]=r.hint;draw();$('next').focus()});if(!r.hint)$('hint').onclick=()=>{r.hint=true;draw()}}}
+ $('back').onclick=()=>{st.run=null;home();scrollTo(0,0)};
+ if(move){scrollTo(0,0);$('quiz').querySelector('h2').focus({preventScroll:true})}}
+const boot=d=>{if(d?.st&&S[d.st.s])st=d.st;if(st.run?.items?.every(x=>get(x[0])?.q[x[1]])){st.run.help??=[];st.run.base??=0;draw()}else{st.run=null;st.v==='prize'?prize():home()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+hot?.ready?hot.ready(boot):boot(hot?.data);connect();
+}
+</script></body></html>
